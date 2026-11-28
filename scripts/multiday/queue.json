@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "slug": "01-testing-stretch",
+    "message": "docs(test): extend checklist for trip mode, recipes, barcode, indoor map"
+  },
+  {
+    "id": 2,
+    "slug": "02-defense-indoor",
+    "message": "docs(defense): add indoor map and stretch-feature Q&A for code defense"
+  },
+  {
+    "id": 3,
+    "slug": "03-readme-demo",
+    "message": "docs: README feature matrix and 60-second demo script"
+  },
+  {
+    "id": 4,
+    "slug": "04-a11y-labels",
+    "message": "fix(a11y): richer accessibility labels on list rows and indoor map chrome"
+  },
+  {
+    "id": 5,
+    "slug": "05-recordings-journal",
+    "message": "docs(ai): recordings status board and journal stubs for video evidence"
+  },
+  {
+    "id": 6,
+    "slug": "06-submission-pass",
+    "message": "docs(submit): refresh final checklist and Blackboard handoff notes"
+  },
+  {
+    "id": 7,
+    "slug": "07-howto-limits",
+    "message": "docs(howto): document indoor map limits and last-mile troubleshooting"
+  }
+]
