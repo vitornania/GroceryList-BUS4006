@@ -29,15 +29,28 @@
 
 | Action | How |
 |--------|-----|
-| Add item | Tap **+** → enter name, category, quantity → **Save** |
-| Edit item | Swipe left → **Edit** (or open edit from swipe) → change fields → **Save** |
-| Delete item | Swipe left → **Delete** |
-| Change quantity | Edit item → Stepper |
-| Complete item | Tap the row (moves to Completed; checkmark + strikethrough) |
-| Uncomplete | Tap the completed row again |
-| Clear completed | Menu **…** → Clear Completed → confirm |
-| Clear all | Menu **…** → Clear All → confirm |
-| Persistence | Close and reopen the app — list reloads from local JSON |
+| Onboarding | First launch walks through 3 tips → **Start shopping** (or Skip) |
+| Switch / manage lists | Toolbar list name → pick another list, rename, delete, or create |
+| Add item | **Add item** → name, category, quantity, notes, favorite → **Save** |
+| Edit item | Swipe left → pencil → change fields → **Save** |
+| Delete item | Swipe left → trash (Undo toast appears) |
+| Favorite | Swipe → star, or toggle in Add/Edit |
+| Search | Type in the search field (name, notes, category) |
+| Quick add | Tap a chip under **Quick add** (learned from past items) |
+| Favorites strip | Tap a starred item chip to toggle complete |
+| Complete item | Tap the row (3D flip check + haptics) |
+| Trip mode | Hero **Trip mode** or menu → big taps, progress ring, Exit when done |
+| Share list | Menu **…** → Share list → Messages / Mail / Notes |
+| Add from recipe | Menu **…** → Add from recipe → tap a recipe (ingredients land on the active list) |
+| Scan barcode | Menu **…** → Scan barcode → camera or demo UPC → **Add** |
+| Indoor store map | Tap **Indoor map** chip (or Menu → In-store map) → pinch/zoom the floor, follow the blue route, **Start** for walk animation, check items off at each stop |
+| Directions to a market | Menu → Directions to a market (outdoor MapKit) → pin a preferred store if you want Apple Maps driving directions |
+| Trip → store map | In Trip mode, tap the grid icon for the in-store aisle map |
+| Sort by aisle | Menu **…** → toggle aisle sort (category order + A–Z) |
+| Swipe to complete | Swipe a row **right** (left still opens favorite / edit / delete) |
+| Quantity shortcuts | Add/Edit → Quick chips 1 / 2 / 3 / 6 / 12 |
+| Clear completed | Menu **…** → Clear completed |
+| Persistence | Close and reopen — data stays in local `grocery_app.json` |
 
 ## Troubleshooting
 

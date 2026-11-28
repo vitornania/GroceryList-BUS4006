@@ -22,7 +22,7 @@ GroceryList gives shoppers one simple place to create, organize, and manage a gr
 - Empty state; light/dark appearance
 - Optional: simple list animations (implemented)
 
-Stretch (not in v1): search, category reorder, frequent items, share as text.
+Stretch (shipped, still local-only): search, share text, frequents/favorites, multi-list, trip mode, onboarding, notes, aisle sort, recipes → items, barcode suggest. Out of scope: CloudKit / accounts.
 
 ## C. Wireframes
 

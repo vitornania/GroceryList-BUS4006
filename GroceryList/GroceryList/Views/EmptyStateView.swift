@@ -1,75 +1,67 @@
-// EmptyStateView.swift
-// Premium empty composition — perpetual 3D float (taste motion arsenal).
-
 import SwiftUI
 
 struct EmptyStateView: View {
+    var onAdd: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var floatOn = false
+    @State private var float = false
     @State private var appeared = false
 
     var body: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: 28) {
             ZStack {
-                // Depth plates
-                RoundedRectangle(cornerRadius: 36, style: .continuous)
-                    .fill(AppTheme.accent.opacity(0.10))
-                    .frame(width: 168, height: 168)
-                    .rotation3DEffect(.degrees(floatOn ? 12 : -8), axis: (x: 0.4, y: 1, z: 0.1), perspective: 0.5)
-                    .offset(y: floatOn ? 14 : 6)
-                    .blur(radius: 0.5)
-
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
+                Circle()
+                    .fill(AppTheme.accent.opacity(0.12))
+                    .frame(width: 190, height: 190)
+                    .blur(radius: 8)
+                RoundedRectangle(cornerRadius: 40, style: .continuous)
                     .fill(.ultraThinMaterial)
-                    .frame(width: 148, height: 148)
+                    .frame(width: 150, height: 150)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 32, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.45), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 40, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.5), lineWidth: 1)
                     )
-                    .shadow(color: AppTheme.accent.opacity(0.22), radius: 28, y: 16)
+                    .shadow(color: AppTheme.accent.opacity(0.25), radius: 30, y: 18)
                     .rotation3DEffect(
-                        .degrees(reduceMotion ? 0 : (floatOn ? -10 : 10)),
-                        axis: (x: 0.25, y: 1, z: 0.15),
+                        .degrees(reduceMotion ? 0 : (float ? -12 : 12)),
+                        axis: (x: 0.2, y: 1, z: 0.1),
                         perspective: 0.55
                     )
-                    .offset(y: reduceMotion ? 0 : (floatOn ? -12 : 10))
-
+                    .offset(y: reduceMotion ? 0 : (float ? -12 : 10))
                 Image(systemName: "cart.fill")
-                    .font(.system(size: 52, weight: .semibold))
+                    .font(.system(size: 56, weight: .semibold))
                     .foregroundStyle(AppTheme.accent)
-                    .symbolRenderingMode(.hierarchical)
-                    .rotation3DEffect(
-                        .degrees(reduceMotion ? 0 : (floatOn ? 6 : -6)),
-                        axis: (x: 0, y: 1, z: 0),
-                        perspective: 0.6
-                    )
             }
-            .scaleEffect(appeared ? 1 : 0.78)
+            .scaleEffect(appeared ? 1 : 0.8)
             .opacity(appeared ? 1 : 0)
 
-            VStack(spacing: 12) {
-                Text("Nothing on the list yet")
-                    .font(.title2.weight(.bold))
+            VStack(spacing: 10) {
+                Text("Your aisle is empty")
+                    .font(.title.weight(.bold))
                     .foregroundStyle(AppTheme.ink)
-                    .tracking(-0.5)
-
-                Text("Add produce, dairy, and the rest — tap + and your shopping run starts here.")
+                    .tracking(-0.6)
+                Text("Add items, open the in-store aisle map, then enter Trip mode when you shop.")
                     .font(.body)
                     .foregroundStyle(AppTheme.secondaryText)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 300)
             }
-            .offset(y: appeared ? 0 : 20)
-            .opacity(appeared ? 1 : 0)
+
+            Button(action: onAdd) {
+                Label("Add first item", systemImage: "plus")
+                    .font(.headline)
+                    .padding(.horizontal, 22)
+                    .padding(.vertical, 14)
+                    .background(AppTheme.accent, in: Capsule())
+                    .foregroundStyle(.white)
+                    .shadow(color: AppTheme.accent.opacity(0.35), radius: 14, y: 8)
+            }
+            .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(24)
         .onAppear {
-            withAnimation(reduceMotion ? .easeOut(duration: 0.25) : AppTheme.listSpring) {
-                appeared = true
-            }
+            withAnimation(AppTheme.listSpring) { appeared = true }
             guard !reduceMotion else { return }
-            withAnimation(AppTheme.floatSpring) { floatOn = true }
+            withAnimation(AppTheme.floatSpring) { float = true }
         }
     }
 }

@@ -1,47 +1,97 @@
-// GroceryItemRow.swift
-// 21st checkbox-todo patterns → SwiftUI: animated strike, spring layout, 3D check.
-
 import SwiftUI
 import UIKit
 
 struct GroceryItemRow: View {
     let item: GroceryItem
     var index: Int = 0
-    var onToggle: () -> Void = {}
-    var onEdit: () -> Void = {}
-    var onDelete: () -> Void = {}
+    var tripMode: Bool = false
+    var onToggle: () -> Void
+    var onEdit: () -> Void
+    var onDelete: () -> Void
+    var onFavorite: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var flip: Double = 0
     @State private var press = false
     @State private var appeared = false
+    @State private var offsetX: CGFloat = 0
+    @State private var tilt: Double = 0
 
     var body: some View {
-        HStack(spacing: 14) {
+        ZStack {
+            // Swipe-right complete lane
+            HStack {
+                Label(item.isCompleted ? "Undo" : "Got it", systemImage: "checkmark.circle.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.leading, 22)
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(AppTheme.accent.opacity(offsetX > 20 ? 0.95 : 0))
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+            .opacity(offsetX > 12 ? 1 : 0)
+
+            // Swipe-left actions
+            HStack(spacing: 10) {
+                Spacer()
+                actionPill("star.fill", AppTheme.accent, onFavorite)
+                actionPill("pencil", Color(hex: 0x0EA5E9), onEdit)
+                actionPill("trash.fill", AppTheme.danger, onDelete)
+            }
+            .padding(.trailing, 8)
+            .opacity(offsetX < -20 ? 1 : 0)
+
+            rowContent
+                .offset(x: offsetX)
+                .rotation3DEffect(
+                    .degrees(reduceMotion ? 0 : tilt),
+                    axis: (x: 0.15, y: 1, z: 0.05),
+                    perspective: 0.65
+                )
+                .gesture(swipeGesture)
+        }
+        .offset(y: appeared ? 0 : 20)
+        .opacity(appeared ? (item.isCompleted && tripMode ? 0.45 : 1) : 0)
+        .rotation3DEffect(.degrees(appeared ? 0 : 14), axis: (x: 1, y: 0.2, z: 0), perspective: 0.5)
+        .scaleEffect(press ? 0.975 : (tripMode ? 1.02 : 1))
+        .onAppear {
+            let delay = reduceMotion ? 0 : Double(min(index, 10)) * 0.045
+            withAnimation(AppTheme.listSpring.delay(delay)) { appeared = true }
+        }
+    }
+
+    private var rowContent: some View {
+        HStack(spacing: tripMode ? 16 : 14) {
             checkControl
+                .frame(width: tripMode ? 40 : 30, height: tripMode ? 40 : 30)
 
             VStack(alignment: .leading, spacing: 6) {
-                ZStack(alignment: .leading) {
-                    Text(item.name)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(item.isCompleted ? AppTheme.secondaryText.opacity(0.7) : AppTheme.ink)
-                        .tracking(-0.2)
-
-                    // Animated strike (Motion-style width tween)
-                    GeometryReader { geo in
-                        Rectangle()
-                            .fill(AppTheme.secondaryText.opacity(0.55))
-                            .frame(width: item.isCompleted ? geo.size.width : 0, height: 1.5)
-                            .position(x: (item.isCompleted ? geo.size.width : 0) / 2, y: geo.size.height / 2)
-                            .animation(reduceMotion ? .easeOut(duration: 0.2) : .easeInOut(duration: 0.28), value: item.isCompleted)
+                HStack(spacing: 8) {
+                    ZStack(alignment: .leading) {
+                        Text(item.name)
+                            .font(tripMode ? .title3.weight(.bold) : .body.weight(.semibold))
+                            .foregroundStyle(item.isCompleted ? AppTheme.secondaryText : AppTheme.ink)
+                        GeometryReader { geo in
+                            Rectangle()
+                                .fill(AppTheme.secondaryText.opacity(0.5))
+                                .frame(width: item.isCompleted ? geo.size.width : 0, height: 1.5)
+                                .position(x: (item.isCompleted ? geo.size.width : 0) / 2, y: geo.size.height / 2)
+                        }
+                        .allowsHitTesting(false)
                     }
-                    .allowsHitTesting(false)
+                    .frame(height: tripMode ? 28 : 22)
+
+                    if item.isFavorite {
+                        Image(systemName: "star.fill")
+                            .font(.caption2)
+                            .foregroundStyle(Color(hex: 0xF59E0B))
+                    }
                 }
-                .frame(height: 22)
 
                 HStack(spacing: 8) {
                     Label(item.category.rawValue, systemImage: item.category.symbolName)
-                        .font(.caption.weight(.semibold))
+                        .font(.caption.weight(.bold))
                         .foregroundStyle(AppTheme.categoryTint(item.category))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -50,45 +100,26 @@ struct GroceryItemRow: View {
                     if item.quantity > 1 {
                         Text("×\(item.quantity)")
                             .font(.caption.monospacedDigit().weight(.bold))
-                            .foregroundStyle(AppTheme.secondaryText)
-                            .padding(.horizontal, 9)
+                            .padding(.horizontal, 8)
                             .padding(.vertical, 5)
-                            .background(AppTheme.secondaryText.opacity(0.10), in: Capsule())
+                            .background(AppTheme.secondaryText.opacity(0.1), in: Capsule())
+                            .foregroundStyle(AppTheme.secondaryText)
                     }
+                }
+
+                if !item.notes.isEmpty {
+                    Text(item.notes)
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.secondaryText)
+                        .lineLimit(2)
                 }
             }
 
             Spacer(minLength: 0)
-
-            Menu {
-                Button("Edit", systemImage: "pencil") { onEdit() }
-                Button("Delete", systemImage: "trash", role: .destructive) { onDelete() }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(AppTheme.secondaryText)
-                    .frame(width: 32, height: 32)
-                    .contentShape(Rectangle())
-            }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 14)
-        .background(cardBackground)
-        .scaleEffect(press ? 0.975 : 1)
-        .opacity(item.isCompleted ? 0.72 : 1)
-        .offset(y: appeared ? 0 : 18)
-        .opacity(appeared ? 1 : 0)
-        .rotation3DEffect(
-            .degrees(appeared ? 0 : 12),
-            axis: (x: 1, y: 0.15, z: 0),
-            perspective: 0.55
-        )
-        .onAppear {
-            let delay = reduceMotion ? 0 : Double(min(index, 8)) * 0.05
-            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : AppTheme.listSpring.delay(delay)) {
-                appeared = true
-            }
-        }
+        .padding(.vertical, tripMode ? 18 : 14)
+        .background { PremiumCardBackground(material: false) }
         .onTapGesture { flipThenToggle() }
         .simultaneousGesture(
             DragGesture(minimumDistance: 0)
@@ -96,40 +127,73 @@ struct GroceryItemRow: View {
                 .onEnded { _ in press = false }
         )
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel)
+        .accessibilityLabel("\(item.name), \(item.category.rawValue)")
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { flipThenToggle() }
+        .accessibilityHint("Swipe right to complete, left for actions")
     }
 
     private var checkControl: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(item.isCompleted ? AppTheme.accent : AppTheme.surface)
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .fill(item.isCompleted ? AppTheme.accent : AppTheme.elevated)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(item.isCompleted ? AppTheme.accent : AppTheme.secondaryText.opacity(0.28), lineWidth: 1.5)
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .strokeBorder(item.isCompleted ? AppTheme.accent : AppTheme.secondaryText.opacity(0.25), lineWidth: 1.5)
                 )
-                .frame(width: 28, height: 28)
-                .shadow(color: item.isCompleted ? AppTheme.accent.opacity(0.35) : .clear, radius: 8, y: 2)
-
+                .shadow(color: item.isCompleted ? AppTheme.accent.opacity(0.4) : .clear, radius: 10, y: 3)
             Image(systemName: "checkmark")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.white)
                 .opacity(item.isCompleted ? 1 : 0)
                 .scaleEffect(item.isCompleted ? 1 : 0.4)
-                .symbolEffect(.bounce, value: item.isCompleted)
         }
-        .rotation3DEffect(.degrees(flip), axis: (x: 0, y: 1, z: 0), perspective: 0.7)
+        .rotation3DEffect(.degrees(flip), axis: (x: 0, y: 1, z: 0), perspective: 0.75)
     }
 
-    private var cardBackground: some View {
-        RoundedRectangle(cornerRadius: 22, style: .continuous)
-            .fill(AppTheme.surface.opacity(0.94))
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.5), lineWidth: 1)
-            )
-            .shadow(color: Color.black.opacity(0.05), radius: 20, y: 10)
+    private var swipeGesture: some Gesture {
+        DragGesture(minimumDistance: 24)
+            .onChanged { value in
+                offsetX = max(min(value.translation.width, 120), -132)
+                if !reduceMotion {
+                    tilt = Double(offsetX / 18)
+                }
+            }
+            .onEnded { value in
+                if value.translation.width > 80 {
+                    withAnimation(AppTheme.listSpring) {
+                        offsetX = 0
+                        tilt = 0
+                    }
+                    flipThenToggle()
+                } else if value.translation.width < -70 {
+                    withAnimation(AppTheme.listSpring) {
+                        offsetX = -132
+                        tilt = -4
+                    }
+                } else {
+                    withAnimation(AppTheme.listSpring) {
+                        offsetX = 0
+                        tilt = 0
+                    }
+                }
+            }
+    }
+
+    private func actionPill(_ symbol: String, _ color: Color, _ action: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(AppTheme.listSpring) {
+                offsetX = 0
+                tilt = 0
+            }
+            action()
+        } label: {
+            Image(systemName: symbol)
+                .font(.body.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(color, in: Circle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func flipThenToggle() {
@@ -144,12 +208,5 @@ struct GroceryItemRow: View {
             withAnimation(AppTheme.flipSpring) { flip = 0 }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         }
-    }
-
-    private var accessibilityLabel: String {
-        var parts = [item.name, item.category.rawValue]
-        if item.quantity > 1 { parts.append("quantity \(item.quantity)") }
-        parts.append(item.isCompleted ? "completed" : "outstanding")
-        return parts.joined(separator: ", ")
     }
 }

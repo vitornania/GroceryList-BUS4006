@@ -1,29 +1,29 @@
 // AppTheme.swift
-// Taste-derived tokens (design-taste-frontend → SwiftUI).
-// Dials for polish pass: variance 4, motion 7, density 5 — emerald on zinc, no purple/neon.
+// Premium taste tokens — emerald jewel on charcoal/zinc, diffusion shadows.
 
 import SwiftUI
 import UIKit
 
 enum AppTheme {
     static let accent = Color("AccentColor")
-    static let accentSoft = Color(light: Color(hex: 0xD1FAE5), dark: Color(hex: 0x064E3B).opacity(0.55))
+    static let accentSoft = Color(light: Color(hex: 0xD1FAE5), dark: Color(hex: 0x064E3B).opacity(0.65))
+    static let accentGlow = Color(hex: 0x34D399)
 
     static let secondaryText = Color(light: Color(hex: 0x71717A), dark: Color(hex: 0xA1A1AA))
-    static let canvas = Color(light: Color(hex: 0xF4F4F5), dark: Color(hex: 0x18181B))
-    static let surface = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0x27272A))
-    static let ink = Color(light: Color(hex: 0x18181B), dark: Color(hex: 0xFAFAFA))
+    static let canvas = Color(light: Color(hex: 0xEEF2F0), dark: Color(hex: 0x09090B))
+    static let surface = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0x18181B))
+    static let elevated = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0x27272A))
+    static let ink = Color(light: Color(hex: 0x14532D), dark: Color(hex: 0xECFDF5))
     static let danger = Color(hex: 0xE11D48)
 
-    /// Spring for list insert / delete / regroup (taste motion mid–high).
-    static let listSpring = Animation.spring(response: 0.38, dampingFraction: 0.82)
-    /// Punchier spring for 3D complete flip.
-    static let flipSpring = Animation.spring(response: 0.48, dampingFraction: 0.72)
-    /// Soft ambient float for empty-state hero.
-    static let floatSpring = Animation.easeInOut(duration: 2.4).repeatForever(autoreverses: true)
+    static let listSpring = Animation.spring(response: 0.42, dampingFraction: 0.84)
+    static let flipSpring = Animation.spring(response: 0.5, dampingFraction: 0.7)
+    static let floatSpring = Animation.easeInOut(duration: 2.6).repeatForever(autoreverses: true)
+
+    static let cardRadius: CGFloat = 26
+    static let heroRadius: CGFloat = 32
 
     static func categoryTint(_ category: GroceryCategory) -> Color {
-        // Single accent family — tints stay desaturated emerald/zinc variants (no rainbow / purple).
         switch category {
         case .produce: return Color(hex: 0x059669)
         case .dairy: return Color(hex: 0x0D9488)
@@ -35,6 +35,33 @@ enum AppTheme {
         case .household: return Color(hex: 0x52525B)
         case .other: return Color(hex: 0x71717A)
         }
+    }
+
+    static func cardShadow() -> some View {
+        Color.black.opacity(0.07)
+    }
+}
+
+struct PremiumCardBackground: View {
+    var radius: CGFloat = AppTheme.cardRadius
+    var material: Bool = true
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(material ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(AppTheme.surface))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.65), Color.white.opacity(0.08)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
+            )
+            .shadow(color: Color.black.opacity(0.08), radius: 24, y: 12)
+            .shadow(color: AppTheme.accent.opacity(0.06), radius: 18, y: 6)
     }
 }
 
@@ -48,9 +75,7 @@ extension Color {
 
     init(light: Color, dark: Color) {
         self.init(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(dark)
-                : UIColor(light)
+            traits.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light)
         })
     }
 }
