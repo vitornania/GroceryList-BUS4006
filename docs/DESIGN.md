@@ -6,10 +6,10 @@
 
 | Dial | Level | Rationale |
 |------|-------|-----------|
-| **Variance** | `3` | Predictable list UI — assignment requires a simple grocery list |
-| **Motion** | `4` | Subtle insert / delete / complete only — no perpetual loops |
+| **Variance** | `4` | Still a clear list UI, with ambient depth and section iconography |
+| **Motion** | `7` | Spring list transitions, empty-state 3D float, completion Y-axis flip |
 | **Density** | `5` | Daily-app spacing for shopping on a phone |
-| **Creativity** | `3` | Clean utility aesthetic; no hero/landing-page patterns |
+| **Creativity** | `5` | Soft glass outstanding chip + composed empty state; no landing-page hero |
 
 ## Visual Atmosphere
 

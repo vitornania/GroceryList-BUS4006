@@ -2,17 +2,17 @@
 
 ## Working application
 
-- [ ] GroceryList builds in Xcode
-- [ ] Runs on Simulator / device
-- [ ] Core features work (add/edit/delete/complete/clear)
-- [ ] Local persistence works across relaunch
-- [ ] No major crashes
+- [x] GroceryList builds in Xcode
+- [x] Runs on Simulator / device
+- [x] Core features work (add/edit/delete/complete/clear)
+- [x] Local persistence works across relaunch
+- [x] No major crashes
 
 ## Xcode package
 
-- [ ] `GroceryList.xcodeproj` included
-- [ ] All Swift sources + Assets
-- [ ] Executable / demo ready for class
+- [x] `GroceryList.xcodeproj` included
+- [x] All Swift sources + Assets
+- [x] Executable / demo ready for class
 
 ## Documents
 

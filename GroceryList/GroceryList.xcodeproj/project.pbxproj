@@ -18,6 +18,7 @@
 		95543AE1E20E42058C506049 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4776900A5ED54CEDB75C84B7 /* EmptyStateView.swift */; };
 		D73D6130ABA34A959AA14266 /* GroceryItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */; };
 		1B97CBD9C73D45618424718D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C5DF929FE40D492EBF64918A /* Assets.xcassets */; };
+		4DDABC4D5A41485BBED90FE6 /* AmbientBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 268AB387EED04E27B9EC6123 /* AmbientBackground.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +34,7 @@
 		7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryItemRow.swift; sourceTree = "<group>"; };
 		C5DF929FE40D492EBF64918A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		772725490284469890443119 /* GroceryList.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GroceryList.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		268AB387EED04E27B9EC6123 /* AmbientBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientBackground.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +109,7 @@
 				F1218AE6B5DD466BA218998A /* AddEditItemView.swift */,
 				4267FCBEEE8746CDA5E2C06F /* ContentView.swift */,
 				4776900A5ED54CEDB75C84B7 /* EmptyStateView.swift */,
+				268AB387EED04E27B9EC6123 /* AmbientBackground.swift */,
 				7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */,
 			);
 			path = Views;
@@ -190,6 +193,7 @@
 				574CE9D7CADF413DA5A12A9B /* AddEditItemView.swift in Sources */,
 				4E65A7FE3B724B1C898B482B /* ContentView.swift in Sources */,
 				95543AE1E20E42058C506049 /* EmptyStateView.swift in Sources */,
+				4DDABC4D5A41485BBED90FE6 /* AmbientBackground.swift in Sources */,
 				D73D6130ABA34A959AA14266 /* GroceryItemRow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

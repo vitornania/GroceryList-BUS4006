@@ -19,4 +19,19 @@ enum GroceryCategory: String, CaseIterable, Codable, Identifiable, Hashable {
     var sortOrder: Int {
         Self.allCases.firstIndex(of: self) ?? 0
     }
+
+    /// SF Symbol for section headers / pickers (taste: icons over emoji).
+    var symbolName: String {
+        switch self {
+        case .produce: return "leaf.fill"
+        case .dairy: return "cup.and.saucer.fill"
+        case .meatAndFish: return "fish.fill"
+        case .bakery: return "birthday.cake.fill"
+        case .frozen: return "snowflake"
+        case .pantry: return "cabinet.fill"
+        case .beverages: return "wineglass.fill"
+        case .household: return "house.fill"
+        case .other: return "ellipsis.circle.fill"
+        }
+    }
 }
