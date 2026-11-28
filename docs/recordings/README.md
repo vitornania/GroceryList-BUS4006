@@ -20,6 +20,14 @@ Professor requires video showing AI tools in use. Record short clips (not every 
 4. Drop finished `.mp4` files into this folder.
 5. Link filenames in the journal and presentation slides.
 
-## Status
+## Status — submission blocker
 
-Placeholders only until teammates record. Do **not** fabricate footage.
+| File | Owner | Done? |
+|------|-------|-------|
+| `01_Architecture_AI_Planning.mp4` | | [ ] |
+| `02_GroceryItem_Model_AI.mp4` | | [ ] |
+| `03_AddItem_Form_AI.mp4` | | [ ] |
+| `04_Persistence_Debugging_AI.mp4` | | [ ] |
+| `05_Final_Code_Review_AI.mp4` | | [ ] |
+
+Do **not** submit the ZIP until these five files exist here. Do **not** fabricate footage.

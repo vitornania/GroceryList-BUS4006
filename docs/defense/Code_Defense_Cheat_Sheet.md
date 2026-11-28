@@ -1,32 +1,53 @@
-# Code Defense Cheat Sheet (5–10 min each)
+# Code Defense Cheat Sheet
 
-Everyone should understand the whole app; emphasize your owned slice.
+Everyone should understand the whole app; emphasize your owned slice. Fill names before class.
+
+## Team slices
+
+| Owner | Owns & can explain |
+|-------|--------------------|
+| Fabio Byate | |
+| Vitor Nania | |
+| Igor Alves | |
+| Saad Almorad | |
+| Noah Alfieri | |
+
+Suggested coverage (assign one each):
+
+1. Models + persistence — `GroceryItem`, `ShoppingList` / `AppSnapshot`, `GroceryPersistence`
+2. Store API — `GroceryStore` CRUD, undo, trip, recipes, aisle sort
+3. Main UI — `ContentView`, `GroceryItemRow`, `AddEditItemView`
+4. Stretch UX — onboarding, search/share/favorites, trip mode, barcode
+5. Indoor map + docs — `IndoorMapGraph`, `IndoorNavMapView`, Prompt Log / recordings
 
 ## Shared answers
 
 | Question | Short answer |
 |----------|--------------|
 | What does `id` store? | A `UUID` so edit/delete/toggle hit the correct item even if names duplicate. |
-| Why an observable store? | One source of truth; SwiftUI views refresh when `items` change; mutations call `persist()`. |
-| What happens on Save? | Trim name → validate non-empty → `addItem` or `updateItem` → JSON save → dismiss sheet. |
-| How is completion identified? | Find item by `id`, toggle `isCompleted`, animate list regroup. |
-| How is data saved? | `JSONEncoder` writes `[GroceryItem]` to Documents/`grocery_list.json` atomically. |
-| On launch / no file? | `GroceryPersistence.load()` returns `[]` — empty state, no crash. |
-| Why enum for category? | Prevents inconsistent free-text categories. |
-| What did AI generate? | See Prompt Log — models/forms/persistence drafts. |
-| What did humans change? | Enum category, reject SwiftData/Firebase, taste→SwiftUI theme, a11y, confirms. |
-| Rejected AI idea? | SwiftData / Core Data / Firebase — proposal is local JSON only (Prompt #01). |
+| Why `@Observable` store? | One source of truth; views refresh on mutation; mutations call `persist()`. |
+| How is data saved? | `GroceryPersistence` encodes `AppSnapshot` (schema v4) to Documents/`grocery_app.json`. |
+| On launch / corrupt file? | Decode fails → safe empty snapshot / lists — no crash. |
+| Why JSON not Core Data / Firebase? | Proposal is offline local only; Prompt Log #01 **rejected** cloud stacks. |
+| Multi-list where? | `AppSnapshot.lists` + `activeListId`; each list owns its items. |
+| Indoor map “real Google Indoor”? | **No.** Schematic corridor graph + blue route. Outdoor MapKit is separate for driving directions. |
+| What did AI generate vs humans? | AI: drafts for models/UI/map. Humans: keep offline, reject CloudKit, fix seeds, honesty limits, taste→SwiftUI. |
 
-## Suggested ownership (brief §18)
+## AI accept / modify / reject (memorize)
 
-| Person | Own & explain |
-|--------|----------------|
-| 1 | Architecture, `GroceryItem`, `GroceryCategory`, Xcode setup |
-| 2 | `ContentView` list, sections, completion, outstanding count |
-| 3 | `AddEditItemView`, validation, swipe edit/delete |
-| 4 | `GroceryStore`, `GroceryPersistence`, load/save edge cases |
-| 5 | Empty state, `AppTheme`, docs, testing checklist, recordings index |
+| Decision | Example |
+|----------|---------|
+| **Rejected** | SwiftData / Firebase / CloudKit |
+| **Modified** | Taste / Motion / 21st patterns → SwiftUI springs, not React |
+| **Accepted** | Local JSON persistence; undo toast; indoor pathfinding map |
 
-## Demo script (30 seconds)
+## Demo (60s)
 
-Empty → Add bananas Produce → Add milk Dairy qty 2 → Complete bananas → Clear Completed → Kill app → Relaunch → milk still there.
+Onboarding skip → add item → swipe complete → **Indoor map** → Start (blue route) → check item → Trip mode → mention Prompt Log rejection.
+
+## Before class
+
+- [ ] Every name assigned above
+- [ ] Each person walked their files once in Xcode
+- [ ] One group dry-run of the demo
+- [ ] Indoor honesty line rehearsed

@@ -21,10 +21,13 @@ Requires full **Xcode 16+** (not only Command Line Tools). See [docs/04_How_To.m
 | Area | Path |
 |------|------|
 | App source | `GroceryList/GroceryList/` |
+| Built executable (Simulator Release) | `Executable/GroceryList.app` |
 | Architecture & wireframes | `docs/01_Architecture_and_Spec.md`, `docs/wireframes/` |
 | Design system (taste → SwiftUI) | `docs/DESIGN.md` |
 | AI Prompt Log | `docs/02_AI_Prompt_Log.md` |
 | AI Journal | `docs/03_AI_Development_Journal.md` |
+| Submission checklist | `docs/06_Submission_Checklist.md` |
+| AI screen recordings | `docs/recordings/` *(team must drop the five `.mp4` files)* |
 | MCP setup (Figma / Stitch / 21st) | `docs/MCP_SETUP.md` |
 | Defense prep | `docs/defense/` |
 
