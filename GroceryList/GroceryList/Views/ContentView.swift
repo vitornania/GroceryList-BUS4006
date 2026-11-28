@@ -1,5 +1,5 @@
 // ContentView.swift
-// Main list with taste polish: ambient canvas, outstanding glass chip, 3D row flips.
+// Custom ScrollView card layout (taste surfaces + 21st progress list patterns).
 
 import SwiftUI
 
@@ -10,21 +10,19 @@ struct ContentView: View {
     @State private var sheetMode: AddEditItemView.Mode?
     @State private var isShowingClearCompletedConfirm = false
     @State private var isShowingClearAllConfirm = false
-    @Namespace private var listNamespace
+
+    private var totalCount: Int { store.items.count }
+    private var completedCount: Int { store.items.filter(\.isCompleted).count }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 AmbientBackground()
 
-                Group {
-                    if store.isEmpty {
-                        EmptyStateView()
-                            .transition(.opacity.combined(with: .scale(scale: 0.96)))
-                    } else {
-                        listContent
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
+                if store.isEmpty {
+                    EmptyStateView()
+                } else {
+                    scrollBody
                 }
             }
             .navigationTitle("GroceryList")
@@ -34,8 +32,7 @@ struct ContentView: View {
                         sheetMode = .add
                     } label: {
                         Image(systemName: "plus")
-                            .font(.body.weight(.semibold))
-                            .frame(width: 28, height: 28)
+                            .font(.body.weight(.bold))
                     }
                     .accessibilityLabel("Add grocery item")
                 }
@@ -62,15 +59,14 @@ struct ContentView: View {
                 AddEditItemView(mode: mode)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
+                    .presentationCornerRadius(28)
             }
             .confirmationDialog(
                 "Clear completed items?",
                 isPresented: $isShowingClearCompletedConfirm,
                 titleVisibility: .visible
             ) {
-                Button("Clear Completed", role: .destructive) {
-                    store.clearCompleted()
-                }
+                Button("Clear Completed", role: .destructive) { store.clearCompleted() }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Completed items will be removed. Outstanding items stay on your list.")
@@ -80,9 +76,7 @@ struct ContentView: View {
                 isPresented: $isShowingClearAllConfirm,
                 titleVisibility: .visible
             ) {
-                Button("Clear All", role: .destructive) {
-                    store.clearAll()
-                }
+                Button("Clear All", role: .destructive) { store.clearAll() }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("This removes every grocery item. This cannot be undone.")
@@ -90,161 +84,114 @@ struct ContentView: View {
         }
     }
 
-    private var listContent: some View {
-        List {
-            Section {
-                outstandingChip
-                    .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-            }
-
-            ForEach(store.activeSections, id: \.category) { section in
-                Section {
-                    ForEach(Array(section.items.enumerated()), id: \.element.id) { index, item in
-                        GroceryItemRow(item: item) {
-                            store.toggleCompletion(id: item.id)
-                        }
-                        .matchedGeometryEffect(id: item.id, in: listNamespace)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                store.deleteItem(id: item.id)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                            Button {
-                                sheetMode = .edit(item)
-                            } label: {
-                                Label("Edit", systemImage: "pencil")
-                            }
-                            .tint(AppTheme.accent)
-                        }
-                        .listRowBackground(rowBackground)
-                        .transition(rowTransition(index: index))
-                    }
-                } header: {
-                    sectionHeader(section.category)
-                }
-            }
-
-            if !store.completedItems.isEmpty {
-                Section {
-                    ForEach(store.completedItems) { item in
-                        GroceryItemRow(item: item) {
-                            store.toggleCompletion(id: item.id)
-                        }
-                        .matchedGeometryEffect(id: item.id, in: listNamespace)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                store.deleteItem(id: item.id)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                            Button {
-                                sheetMode = .edit(item)
-                            } label: {
-                                Label("Edit", systemImage: "pencil")
-                            }
-                            .tint(AppTheme.accent)
-                        }
-                        .listRowBackground(rowBackground.opacity(0.72))
-                    }
-                } header: {
-                    Label("Completed", systemImage: "checkmark.seal.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(AppTheme.secondaryText)
-                        .textCase(nil)
-                }
-            }
-        }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .animation(reduceMotion ? nil : AppTheme.listSpring, value: store.items)
-    }
-
-    private var outstandingChip: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(AppTheme.accent.opacity(0.16))
-                    .frame(width: 42, height: 42)
-                Image(systemName: "bag.fill")
-                    .foregroundStyle(AppTheme.accent)
-            }
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Outstanding")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(AppTheme.secondaryText)
-                Text(store.outstandingCount == 1 ? "1 item left" : "\(store.outstandingCount) items left")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppTheme.ink)
-                    .contentTransition(.numericText())
-            }
-
-            Spacer(minLength: 0)
-
-            Text("\(store.outstandingCount)")
-                .font(.title2.monospacedDigit().weight(.bold))
-                .foregroundStyle(AppTheme.accent)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(AppTheme.accentSoft, in: Capsule())
-                .accessibilityHidden(true)
-        }
-        .padding(14)
-        .background {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.35), lineWidth: 1)
+    private var scrollBody: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                ProgressHeroCard(
+                    outstanding: store.outstandingCount,
+                    completed: completedCount,
+                    total: totalCount
                 )
-                .shadow(color: AppTheme.accent.opacity(0.08), radius: 16, y: 8)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+
+                ForEach(store.activeSections, id: \.category) { section in
+                    categoryBlock(section.category, items: section.items)
+                }
+
+                if !store.completedItems.isEmpty {
+                    completedBlock
+                }
+            }
+            .padding(.bottom, 36)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(store.outstandingCount) outstanding items")
+        .scrollIndicators(.hidden)
+        .animation(reduceMotion ? nil : AppTheme.listSpring, value: store.items.map(\.id))
     }
 
-    private func sectionHeader(_ category: GroceryCategory) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: category.symbolName)
-                .foregroundStyle(AppTheme.categoryTint(category))
-            Text(category.rawValue)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(AppTheme.ink)
+    private func categoryBlock(_ category: GroceryCategory, items: [GroceryItem]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: category.symbolName)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(AppTheme.categoryTint(category))
+                    .frame(width: 28, height: 28)
+                    .background(
+                        AppTheme.categoryTint(category).opacity(0.14),
+                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    )
+
+                Text(category.rawValue)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(AppTheme.ink)
+                    .tracking(-0.3)
+
+                Spacer()
+
+                Text("\(items.count)")
+                    .font(.caption.monospacedDigit().weight(.bold))
+                    .foregroundStyle(AppTheme.secondaryText)
+            }
+            .padding(.horizontal, 24)
+
+            VStack(spacing: 10) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    GroceryItemRow(
+                        item: item,
+                        index: index,
+                        onToggle: { store.toggleCompletion(id: item.id) },
+                        onEdit: { sheetMode = .edit(item) },
+                        onDelete: { store.deleteItem(id: item.id) }
+                    )
+                    .contextMenu {
+                        Button("Edit", systemImage: "pencil") { sheetMode = .edit(item) }
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            store.deleteItem(id: item.id)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
         }
-        .textCase(nil)
-        .padding(.top, 4)
     }
 
-    private var rowBackground: some View {
-        RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .fill(AppTheme.surface.opacity(0.92))
-            .shadow(color: Color.black.opacity(0.04), radius: 8, y: 3)
-            .padding(.vertical, 2)
-    }
+    private var completedBlock: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: "checkmark.seal.fill")
+                    .foregroundStyle(AppTheme.accent)
+                Text("Completed")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(AppTheme.ink)
+                Spacer()
+                Button("Clear") { isShowingClearCompletedConfirm = true }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(AppTheme.danger)
+            }
+            .padding(.horizontal, 24)
 
-    private func rowTransition(index: Int) -> AnyTransition {
-        if reduceMotion {
-            return .opacity
+            VStack(spacing: 10) {
+                ForEach(Array(store.completedItems.enumerated()), id: \.element.id) { index, item in
+                    GroceryItemRow(
+                        item: item,
+                        index: index,
+                        onToggle: { store.toggleCompletion(id: item.id) },
+                        onEdit: { sheetMode = .edit(item) },
+                        onDelete: { store.deleteItem(id: item.id) }
+                    )
+                }
+            }
+            .padding(.horizontal, 20)
         }
-        return .asymmetric(
-            insertion: .opacity
-                .combined(with: .scale(scale: 0.96))
-                .combined(with: .offset(y: 12 + CGFloat(min(index, 4)) * 4)),
-            removal: .opacity.combined(with: .scale(scale: 0.94))
-        )
+        .padding(.top, 8)
     }
 }
 
 extension AddEditItemView.Mode: Identifiable {
     var id: String {
         switch self {
-        case .add:
-            return "add"
-        case .edit(let item):
-            return item.id.uuidString
+        case .add: return "add"
+        case .edit(let item): return item.id.uuidString
         }
     }
 }

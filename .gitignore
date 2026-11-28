@@ -22,3 +22,10 @@ xcuserdata/
 
 # Recordings optional large binaries — uncomment if hosting elsewhere
 # docs/recordings/*.mp4
+
+node_modules/
+package-lock.json
+
+.cursor/mcp.json
+design-lab/
+vendor/

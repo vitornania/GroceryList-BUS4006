@@ -1,72 +1,75 @@
 // EmptyStateView.swift
-// Taste empty-state composition + gentle 3D float (respects Reduce Motion).
+// Premium empty composition — perpetual 3D float (taste motion arsenal).
 
 import SwiftUI
 
 struct EmptyStateView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isFloating = false
+    @State private var floatOn = false
     @State private var appeared = false
 
     var body: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 32) {
             ZStack {
-                Circle()
-                    .fill(AppTheme.accentSoft)
-                    .frame(width: 148, height: 148)
-                    .blur(radius: isFloating ? 2 : 0)
+                // Depth plates
+                RoundedRectangle(cornerRadius: 36, style: .continuous)
+                    .fill(AppTheme.accent.opacity(0.10))
+                    .frame(width: 168, height: 168)
+                    .rotation3DEffect(.degrees(floatOn ? 12 : -8), axis: (x: 0.4, y: 1, z: 0.1), perspective: 0.5)
+                    .offset(y: floatOn ? 14 : 6)
+                    .blur(radius: 0.5)
 
-                Circle()
-                    .strokeBorder(AppTheme.accent.opacity(0.22), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 32, style: .continuous)
+                    .fill(.ultraThinMaterial)
                     .frame(width: 148, height: 148)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 32, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.45), lineWidth: 1)
+                    )
+                    .shadow(color: AppTheme.accent.opacity(0.22), radius: 28, y: 16)
+                    .rotation3DEffect(
+                        .degrees(reduceMotion ? 0 : (floatOn ? -10 : 10)),
+                        axis: (x: 0.25, y: 1, z: 0.15),
+                        perspective: 0.55
+                    )
+                    .offset(y: reduceMotion ? 0 : (floatOn ? -12 : 10))
 
                 Image(systemName: "cart.fill")
-                    .font(.system(size: 54, weight: .medium))
+                    .font(.system(size: 52, weight: .semibold))
                     .foregroundStyle(AppTheme.accent)
                     .symbolRenderingMode(.hierarchical)
-                    .shadow(color: AppTheme.accent.opacity(0.25), radius: 12, y: 8)
+                    .rotation3DEffect(
+                        .degrees(reduceMotion ? 0 : (floatOn ? 6 : -6)),
+                        axis: (x: 0, y: 1, z: 0),
+                        perspective: 0.6
+                    )
             }
-            .rotation3DEffect(
-                .degrees(reduceMotion ? 0 : (isFloating ? 8 : -8)),
-                axis: (x: 0.35, y: 1, z: 0.12),
-                perspective: 0.55
-            )
-            .offset(y: reduceMotion ? 0 : (isFloating ? -10 : 8))
-            .scaleEffect(appeared ? 1 : 0.82)
+            .scaleEffect(appeared ? 1 : 0.78)
             .opacity(appeared ? 1 : 0)
 
-            VStack(spacing: 10) {
-                Text("Your list is empty")
-                    .font(.title2.weight(.semibold))
+            VStack(spacing: 12) {
+                Text("Nothing on the list yet")
+                    .font(.title2.weight(.bold))
                     .foregroundStyle(AppTheme.ink)
-                    .tracking(-0.3)
+                    .tracking(-0.5)
 
-                Text("Tap + to add your first grocery item.")
+                Text("Add produce, dairy, and the rest — tap + and your shopping run starts here.")
                     .font(.body)
                     .foregroundStyle(AppTheme.secondaryText)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 280)
+                    .frame(maxWidth: 300)
             }
-            .offset(y: appeared ? 0 : 16)
+            .offset(y: appeared ? 0 : 20)
             .opacity(appeared ? 1 : 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, 24)
+        .padding(24)
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.25) : AppTheme.listSpring) {
                 appeared = true
             }
             guard !reduceMotion else { return }
-            withAnimation(AppTheme.floatSpring) {
-                isFloating = true
-            }
+            withAnimation(AppTheme.floatSpring) { floatOn = true }
         }
-    }
-}
-
-#Preview {
-    ZStack {
-        AmbientBackground()
-        EmptyStateView()
     }
 }

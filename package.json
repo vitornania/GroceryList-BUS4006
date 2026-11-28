@@ -1,0 +1,26 @@
+{
+  "name": "app-project",
+  "version": "1.0.0",
+  "description": "BUS 4006 Mobile Development — SwiftUI grocery list with local JSON persistence and documented AI-assisted development (+7% evidence package).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitornania/GroceryList-BUS4006.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vitornania/GroceryList-BUS4006/issues"
+  },
+  "homepage": "https://github.com/vitornania/GroceryList-BUS4006#readme",
+  "dependencies": {
+    "motion": "^14.14.0"
+  }
+}
