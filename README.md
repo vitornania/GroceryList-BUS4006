@@ -2,6 +2,8 @@
 
 BUS 4006 Mobile Development — SwiftUI grocery list with local JSON persistence and documented AI-assisted development (+7% evidence package).
 
+**Repository:** https://github.com/vitornania/GroceryList-BUS4006
+
 ## Team
 
 Fabio Byate · Vitor Nania · Igor Alves · Saad Almorad · Noah Alfieri

@@ -27,10 +27,11 @@
 
 ## Git
 
-- [ ] Remote on GitHub/GitLab created early
-- [ ] Multi-day / frequent commits with clear messages
-- [ ] AI-attributed commits where applicable
-- [ ] Repo link ready for submission
+- [x] Remote on GitHub: https://github.com/vitornania/GroceryList-BUS4006
+- [x] Incremental Conventional Commits (scaffold → architecture → model → store → UI → docs)
+- [x] AI-attributed commit messages where applicable
+- [x] Repo link ready for submission
+- [ ] Continue multi-day commits as teammates polish / record
 
 ## Presentation / defense
 
