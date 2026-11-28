@@ -1,0 +1,310 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F6138F87403C4E0A95387EB2 /* GroceryListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8CEB18B68445E9BB875A59 /* GroceryListApp.swift */; };
+		44AD15B416E349FA9AC32090 /* GroceryCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8485F29D7974D8C8FBE32B8 /* GroceryCategory.swift */; };
+		B6FC40A4738F46518845FEA7 /* GroceryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5978312D30E74D4DBE93ED80 /* GroceryItem.swift */; };
+		2AFC7254652B48CAAFEB7C50 /* GroceryPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14650F2B87A44669811F43AB /* GroceryPersistence.swift */; };
+		947FA42A48414858AB22F11B /* GroceryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A002A3D95ED94D70AA731C59 /* GroceryStore.swift */; };
+		688F3217E1E44FE7BCE29F8B /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6A1511DF654FC795D934D9 /* AppTheme.swift */; };
+		574CE9D7CADF413DA5A12A9B /* AddEditItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1218AE6B5DD466BA218998A /* AddEditItemView.swift */; };
+		4E65A7FE3B724B1C898B482B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4267FCBEEE8746CDA5E2C06F /* ContentView.swift */; };
+		95543AE1E20E42058C506049 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4776900A5ED54CEDB75C84B7 /* EmptyStateView.swift */; };
+		D73D6130ABA34A959AA14266 /* GroceryItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */; };
+		1B97CBD9C73D45618424718D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C5DF929FE40D492EBF64918A /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		8A8CEB18B68445E9BB875A59 /* GroceryListApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListApp.swift; sourceTree = "<group>"; };
+		A8485F29D7974D8C8FBE32B8 /* GroceryCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryCategory.swift; sourceTree = "<group>"; };
+		5978312D30E74D4DBE93ED80 /* GroceryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryItem.swift; sourceTree = "<group>"; };
+		14650F2B87A44669811F43AB /* GroceryPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryPersistence.swift; sourceTree = "<group>"; };
+		A002A3D95ED94D70AA731C59 /* GroceryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryStore.swift; sourceTree = "<group>"; };
+		2D6A1511DF654FC795D934D9 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		F1218AE6B5DD466BA218998A /* AddEditItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditItemView.swift; sourceTree = "<group>"; };
+		4267FCBEEE8746CDA5E2C06F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4776900A5ED54CEDB75C84B7 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryItemRow.swift; sourceTree = "<group>"; };
+		C5DF929FE40D492EBF64918A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		772725490284469890443119 /* GroceryList.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GroceryList.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6BED47D419BE494782EFEE1C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4C6850A8FA5A49DD93FCCA06 = {
+			isa = PBXGroup;
+			children = (
+				601125E9249945ACA5487E49 /* GroceryList */,
+				4E741E174B144B4AA3FD7EE0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4E741E174B144B4AA3FD7EE0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				772725490284469890443119 /* GroceryList.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		601125E9249945ACA5487E49 /* GroceryList */ = {
+			isa = PBXGroup;
+			children = (
+				8A8CEB18B68445E9BB875A59 /* GroceryListApp.swift */,
+				7DAAAFB90E8C4036A230FF56 /* Models */,
+				912EA0970CA24ED7AC38A86D /* Store */,
+				E089AB271E104AFFBA0F0B5D /* Theme */,
+				C75CC1BDF77F4663BA0CEF2E /* Views */,
+				C5DF929FE40D492EBF64918A /* Assets.xcassets */,
+			);
+			path = GroceryList;
+			sourceTree = "<group>";
+		};
+		7DAAAFB90E8C4036A230FF56 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A8485F29D7974D8C8FBE32B8 /* GroceryCategory.swift */,
+				5978312D30E74D4DBE93ED80 /* GroceryItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		912EA0970CA24ED7AC38A86D /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				14650F2B87A44669811F43AB /* GroceryPersistence.swift */,
+				A002A3D95ED94D70AA731C59 /* GroceryStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		E089AB271E104AFFBA0F0B5D /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				2D6A1511DF654FC795D934D9 /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		C75CC1BDF77F4663BA0CEF2E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F1218AE6B5DD466BA218998A /* AddEditItemView.swift */,
+				4267FCBEEE8746CDA5E2C06F /* ContentView.swift */,
+				4776900A5ED54CEDB75C84B7 /* EmptyStateView.swift */,
+				7BB0F9FF1DBF4AADA808EBD5 /* GroceryItemRow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A292259D1F8F4376970D60FB /* GroceryList */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B88CE5257776450CB852917A /* Build configuration list for PBXNativeTarget "GroceryList" */;
+			buildPhases = (
+				4E59BC0B47C9451FA0DDFE5B /* Sources */,
+				6BED47D419BE494782EFEE1C /* Frameworks */,
+				9948D8C5007244B0BCE89DB9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GroceryList;
+			productName = GroceryList;
+			productReference = 772725490284469890443119 /* GroceryList.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B42BBA84EB624C5D8A250023 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A292259D1F8F4376970D60FB = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 31E0E0280F474225A007B7CE /* Build configuration list for PBXProject "GroceryList" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4C6850A8FA5A49DD93FCCA06;
+			productRefGroup = 4E741E174B144B4AA3FD7EE0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A292259D1F8F4376970D60FB /* GroceryList */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9948D8C5007244B0BCE89DB9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B97CBD9C73D45618424718D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4E59BC0B47C9451FA0DDFE5B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6138F87403C4E0A95387EB2 /* GroceryListApp.swift in Sources */,
+				44AD15B416E349FA9AC32090 /* GroceryCategory.swift in Sources */,
+				B6FC40A4738F46518845FEA7 /* GroceryItem.swift in Sources */,
+				2AFC7254652B48CAAFEB7C50 /* GroceryPersistence.swift in Sources */,
+				947FA42A48414858AB22F11B /* GroceryStore.swift in Sources */,
+				688F3217E1E44FE7BCE29F8B /* AppTheme.swift in Sources */,
+				574CE9D7CADF413DA5A12A9B /* AddEditItemView.swift in Sources */,
+				4E65A7FE3B724B1C898B482B /* ContentView.swift in Sources */,
+				95543AE1E20E42058C506049 /* EmptyStateView.swift in Sources */,
+				D73D6130ABA34A959AA14266 /* GroceryItemRow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D37D5189CD7D441DB06B4A5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		81659349B77E4ACA8C9AF20F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ED01928A8C4C4DF880F2D511 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GroceryList;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.humber.bus4006.GroceryList;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1F9E75694DA14358803475A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GroceryList;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.humber.bus4006.GroceryList;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31E0E0280F474225A007B7CE /* Build configuration list for PBXProject "GroceryList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D37D5189CD7D441DB06B4A5F /* Debug */,
+				81659349B77E4ACA8C9AF20F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B88CE5257776450CB852917A /* Build configuration list for PBXNativeTarget "GroceryList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED01928A8C4C4DF880F2D511 /* Debug */,
+				1F9E75694DA14358803475A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B42BBA84EB624C5D8A250023 /* Project object */;
+}
