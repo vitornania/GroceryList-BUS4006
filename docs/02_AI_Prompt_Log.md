@@ -115,3 +115,17 @@ Do not backfill fake prompts. Entries below reflect this build session.
 | **AI response** | Metadata for empty-state kits (React/shadcn). |
 | **What we did** | **Modified heavily** — composition idea only; implemented `EmptyStateView` with SF Symbol `cart` in SwiftUI. Did not paste React. |
 | **Reflection** | Correct use of free inspiration MCP without wrong stack contamination. |
+
+---
+
+## Prompt #09
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-28 |
+| **AI tool** | Cursor + design-taste-frontend |
+| **Feature/task** | UI polish + 3D motion |
+| **Exact prompt** | "Make the app prettier, add 3D animations, use the taste skill." |
+| **AI response** | Ambient canvas, glass outstanding chip, category SF Symbols, empty-state 3D float, Y-axis completion flip, spring list transitions; dials motion→7. |
+| **What we did** | **Accepted with modification** — kept utility list structure (no web/React rewrite); honored Reduce Motion; avoided purple/neon. |
+| **Reflection** | Taste principles mapped to SwiftUI `rotation3DEffect` / springs instead of Framer Motion. |
