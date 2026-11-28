@@ -1,0 +1,14 @@
+┌─────────────────────────────┐
+│ Cancel    Add Item    Save  │
+├─────────────────────────────┤
+│ Item name                   │
+│ [ Avocados               ]  │
+│                             │
+│ Category                    │
+│ [ Produce            ∨ ]    │
+│                             │
+│ Quantity: 2          (−)(+) │
+└─────────────────────────────┘
+
+Save disabled when name is blank.
+Same screen used for Edit (prefilled).

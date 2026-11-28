@@ -1,0 +1,12 @@
+┌─────────────────────────────┐
+│ GroceryList          +  …   │
+│                             │
+│                             │
+│            cart             │
+│                             │
+│    Your list is empty       │
+│                             │
+│  Tap + to add your first    │
+│      grocery item.          │
+│                             │
+└─────────────────────────────┘

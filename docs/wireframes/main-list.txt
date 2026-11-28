@@ -1,0 +1,19 @@
+┌─────────────────────────────┐
+│ GroceryList          +  …   │
+├─────────────────────────────┤
+│ Outstanding               3 │
+├─────────────────────────────┤
+│ PRODUCE                     │
+│ ○  Bananas                  │
+│ ○  Spinach            Qty 2 │
+├─────────────────────────────┤
+│ DAIRY                       │
+│ ○  Milk                     │
+├─────────────────────────────┤
+│ COMPLETED                   │
+│ ✓  Eggs   (muted/strike)    │
+└─────────────────────────────┘
+
+Menu (…): Clear Completed | Clear All
+Swipe row: Edit | Delete
+Tap row: toggle completion
