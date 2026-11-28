@@ -1,0 +1,24 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Secrets / local MCP keys
+.cursor/mcp.json
+.env
+.env.*
+
+# Taste / agent scratch
+.taste-skill/
+
+# Recordings optional large binaries — uncomment if hosting elsewhere
+# docs/recordings/*.mp4
