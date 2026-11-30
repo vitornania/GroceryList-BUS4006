@@ -127,9 +127,19 @@ struct GroceryItemRow: View {
                 .onEnded { _ in press = false }
         )
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.name), \(item.category.rawValue)")
+        .accessibilityLabel(rowAccessibilityLabel)
+        .accessibilityValue(item.isCompleted ? "Completed" : "Outstanding")
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint("Swipe right to complete, left for actions")
+        .accessibilityHint("Double tap to toggle. Swipe right to complete, left for favorite, edit, or delete.")
+    }
+
+    private var rowAccessibilityLabel: String {
+        var parts = [item.name, item.category.rawValue]
+        if item.quantity > 1 { parts.append("quantity \(item.quantity)") }
+        if item.isFavorite { parts.append("favorite") }
+        if !item.notes.isEmpty { parts.append("note \(item.notes)") }
+        if tripMode { parts.append("trip mode") }
+        return parts.joined(separator: ", ")
     }
 
     private var checkControl: some View {
@@ -180,7 +190,15 @@ struct GroceryItemRow: View {
     }
 
     private func actionPill(_ symbol: String, _ color: Color, _ action: @escaping () -> Void) -> some View {
-        Button {
+        let a11yName: String = {
+            switch symbol {
+            case "star.fill": return "Favorite"
+            case "pencil": return "Edit"
+            case "trash.fill": return "Delete"
+            default: return "Action"
+            }
+        }()
+        return Button {
             withAnimation(AppTheme.listSpring) {
                 offsetX = 0
                 tilt = 0
@@ -194,6 +212,7 @@ struct GroceryItemRow: View {
                 .background(color, in: Circle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(a11yName)
     }
 
     private func flipThenToggle() {

@@ -243,6 +243,7 @@ struct IndoorNavMapView: View {
                     .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Close indoor map")
 
             HStack(spacing: 8) {
                 Image(systemName: "building.2.fill")
@@ -273,6 +274,7 @@ struct IndoorNavMapView: View {
                     .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Outdoor directions to a market")
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -338,6 +340,8 @@ struct IndoorNavMapView: View {
                             .foregroundStyle(.white)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(isNavigating ? "Navigation in progress" : "Start indoor navigation")
+                    .accessibilityHint("Animates the blue walker along the corridor route")
 
                     Button {
                         for item in store.items where !item.isCompleted && item.category == category {
@@ -351,6 +355,7 @@ struct IndoorNavMapView: View {
                             .foregroundStyle(Color(red: 0.09, green: 0.50, blue: 0.22))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Mark all items in this aisle complete")
                 }
             } else {
                 HStack(spacing: 12) {
